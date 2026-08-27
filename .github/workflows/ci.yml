@@ -1,0 +1,39 @@
+name: CI
+
+# Validates that both the desktop (extension.js) and web (extension-web.js)
+# bundles build and that the extension packages cleanly. Does NOT publish.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (webpack, node + web targets)
+        run: npx webpack
+
+      - name: Package extension (.vsix)
+        run: npx vsce package --out gistpad-web.vsix
+
+      - name: Upload .vsix artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gistpad-web-vsix
+          path: gistpad-web.vsix
+          if-no-files-found: error

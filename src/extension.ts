@@ -4,6 +4,7 @@ import { registerAutoSaveManager } from "./autoSave";
 import { registerCommands } from "./commands";
 import { registerCommentController } from "./comments";
 import * as config from "./config";
+import { isWeb } from "./env";
 import { registerFileSystemProvider } from "./fileSystem";
 import { registerMcpServerDefinitionProvider } from "./mcp";
 import { Output } from "./output";
@@ -20,6 +21,11 @@ import { registerProtocolHandler } from "./uriHandler";
 export let output: Output;
 
 export async function activate(context: vscode.ExtensionContext) {
+  // Expose whether we're running on web (vscode.dev / github.dev) as a context
+  // key, so binary-file UI (image paste, uploads) can be hidden there. Those
+  // features require Node/git, which aren't available in the web worker.
+  vscode.commands.executeCommand("setContext", "gistpad:isWeb", isWeb);
+
   registerCommands(context);
   registerProtocolHandler();
   registerFileSystemProvider(store);

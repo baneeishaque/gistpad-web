@@ -24,6 +24,7 @@ import {
   FS_SCHEME,
   ZERO_WIDTH_SPACE
 } from "../constants";
+import { isWeb } from "../env";
 import { Gist, GistFile, Store } from "../store";
 import { forkGist, getGist, refreshGist } from "../store/actions";
 import { ensureAuthenticated } from "../store/auth";
@@ -436,6 +437,13 @@ export class GistFileSystemProvider implements FileSystemProvider {
     }
 
     if (isBinaryPath(uri.path)) {
+      if (isWeb) {
+        window.showErrorMessage(
+          "Adding binary files isn't supported in GistPad for the web. Please use the desktop version of VS Code to work with binary files."
+        );
+        throw FileSystemError.NoPermissions(uri);
+      }
+
       await gitFS.addFile(gistId, path.basename(uri.path), content);
 
       this._onDidChangeFile.fire([

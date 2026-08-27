@@ -1,4 +1,6 @@
-# GistPad 📘
+# GistPad for Web 📘
+
+> **GistPad for Web** is a web-optimized distribution of [GistPad](https://github.com/lostintangent/gistpad) by [Jonathan Carter (@lostintangent)](https://github.com/lostintangent), adapted to run in **VS Code for the Web** (vscode.dev / github.dev) by [Banee Ishaque K](https://github.com/baneeishaque). It talks to the GitHub REST API over `fetch` (instead of Node-only HTTP libraries) so gist/repo management and GitHub sign-in work in the browser. Binary-file features (image paste, file uploads) rely on Node/git and are therefore hidden on web — use the original desktop [GistPad](https://marketplace.visualstudio.com/items?itemName=vsls-contrib.gistfs) for those. All credit for the original design and features belongs to the upstream project; this fork is MIT-licensed like the original.
 
 GistPad is a Visual Studio Code extension that allows you to edit GitHub [Gists](https://gist.github.com/) and repositories from the comfort of your favorite editor. You can open, create, delete, fork, archive, and star gists/repositories, and then seamlessly begin editing files **as if they were local**, without ever cloning, pushing or pulling anything. It's like your very own developer library for building and referencing code snippets, commonly used config/scripts, programming-related notes, [knowledge bases](#wikis) and [interactive samples](#codeswing).
 
